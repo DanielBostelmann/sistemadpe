@@ -8,16 +8,17 @@ Plataforma de gestão de demandas, processos e projetos de engenharia da Divisã
 
 ## 2. Fontes de verdade, em ordem de precedência
 
-1. `docs/prd/DECISOES-questionario.md` — decisões D01 a D46. Prevalecem sobre qualquer outro texto.
+1. `docs/prd/DECISOES-questionario.md` — decisões D01 a D48. Prevalecem sobre qualquer outro texto.
 2. `docs/prd/ETAPA-2-PRD-completo.md` — PRD v2.0. A tabela 0.2 e a seção 15 dizem **em que entrega** cada requisito entra.
-3. `docs/fase-0/` — detalhamento da Fase 0:
+3. `docs/fase-0/08-resolucao-pendencias.md` — resolução de cada ponto [VAL] dos documentos da Fase 0 (D47). Prevalece sobre a proposta escrita no documento de origem.
+4. `docs/fase-0/` — detalhamento da Fase 0:
    - `02-correspondencia-status.md` (migração da planilha);
    - `03-fluxos-detalhados.md` (máquina de estados F0–F3);
    - `04-matriz-acoes.md` (autorização por perfil);
    - `05-bibliotecas.md` (bibliotecas escolhidas);
    - `06-design-tokens.md` e `07-telas-chave.md` (interface).
 
-Se uma tarefa contrariar essas fontes, pare e pergunte. Não resolva conflitos por conta própria. Itens marcados **[VAL]** não podem ser implementados como regra definitiva sem aprovação: implemente como parâmetro editável ou pergunte.
+Se uma tarefa contrariar essas fontes, pare e pergunte. Não resolva conflitos por conta própria. Antes de implementar um item marcado **[VAL]**, consulte sua resolução em `08-resolucao-pendencias.md`: categoria A é regra; P é parâmetro editável com o valor inicial indicado; E é comportamento provisório que deve ser trocável por configuração; M só se aplica à migração real. Item [VAL] que não esteja em 08: implemente como parâmetro editável ou pergunte.
 
 ## 3. Stack (D40, D29)
 
@@ -39,7 +40,7 @@ jobs/            tarefas agendadas (alertas D11, resumo diário D35, backup D28)
 
 ## 5. Regras obrigatórias
 
-1. **Autorização no servidor**, em cada caso de uso, seguindo `04-matriz-acoes.md`. Negação prevalece. Recusa retorna 403 e gera evento de auditoria.
+1. **Autorização no servidor**, em cada caso de uso, seguindo `04-matriz-acoes.md`. Negação prevalece. Recusa retorna 403 e gera evento de auditoria. Exceção: para usuário externo fora do escopo, responda 404, também auditado, para não revelar a existência do registro (08, resolução de 04 VAL-49).
 2. **Auditoria** de toda criação, alteração, decisão, acesso a conteúdo sensível, exportação e mudança de permissão (M16), com autor, data/hora, antes/depois e motivo.
 3. **Nenhuma exclusão física** de entidade de negócio. Use exclusão lógica com autor, data e motivo. Descarte só pelo fluxo de D27.
 4. **Versões imutáveis**: documento, foto original, checklist e fluxo nunca são sobrescritos (RN-008, RN-033, D12).

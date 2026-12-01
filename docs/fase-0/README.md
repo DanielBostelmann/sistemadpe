@@ -4,33 +4,28 @@ Produtos previstos para a Fase 0 no PRD (seção 15.1, decisão D46) e situaçã
 
 | Produto previsto no PRD | Documento | Situação |
 |---|---|---|
-| Inventário da planilha | [01-inventario-planilha.md](01-inventario-planilha.md) | Pronto; 5 pontos [VAL] |
-| Tabela de correspondência de status | [02-correspondencia-status.md](02-correspondencia-status.md) | Proposta; **aprovação da Chefia** e 6 pontos [VAL] |
-| Detalhamento dos fluxos F0–F3 | [03-fluxos-detalhados.md](03-fluxos-detalhados.md) | Proposta; 47 pontos [VAL] (V-01 a V-47) |
-| Matriz de ações por perfil | [04-matriz-acoes.md](04-matriz-acoes.md) | Proposta; 55 pontos [VAL] e 45 casos de teste |
-| Escolha das bibliotecas (gráficos, diagramas e complementares) | [05-bibliotecas.md](05-bibliotecas.md) | Proposta (ADR-0001); 5 itens sem escolha |
-| Tema visual | [06-design-tokens.md](06-design-tokens.md) | Proposta com contraste verificado |
-| Protótipo das telas-chave | [07-telas-chave.md](07-telas-chave.md) | **Especificação textual pronta**; protótipo navegável ainda não construído |
-| Arquivo de instruções para IA | [`AGENTS.md`](../../AGENTS.md) e [`.kiro/steering/sistemadpe.md`](../../.kiro/steering/sistemadpe.md) | Pronto |
+| Inventário da planilha | [01-inventario-planilha.md](01-inventario-planilha.md) | Pronto; qualidade dos dados fica com a DPE (D48) |
+| Tabela de correspondência de status | [02-correspondencia-status.md](02-correspondencia-status.md) | Pronto; interpretação de status ambíguos feita na migração real (08, categoria M) |
+| Detalhamento dos fluxos F0–F3 | [03-fluxos-detalhados.md](03-fluxos-detalhados.md) | Pronto |
+| Matriz de ações por perfil | [04-matriz-acoes.md](04-matriz-acoes.md) | Pronto, com 45 casos de teste |
+| Escolha das bibliotecas | [05-bibliotecas.md](05-bibliotecas.md) | Pronto (ADR-0001) |
+| Tema visual | [06-design-tokens.md](06-design-tokens.md) | Pronto; ajustes de cor aplicados também no PRD 11.1 |
+| Telas-chave | [07-telas-chave.md](07-telas-chave.md) | Especificação pronta; protótipo clicável é o próximo passo |
+| Resolução das pendências | [08-resolucao-pendencias.md](08-resolucao-pendencias.md) | Pronto (D47) |
+| Instruções para IA | [`AGENTS.md`](../../AGENTS.md), [`CLAUDE.md`](../../CLAUDE.md) e [`.kiro/steering/sistemadpe.md`](../../.kiro/steering/sistemadpe.md) | Pronto |
 
-## Validações necessárias antes de iniciar a Entrega 1
+## Como ler as marcações [VAL] dos documentos 01 a 07
 
-Os documentos acumulam cerca de 140 pontos [VAL]. Nem todos bloqueiam o início. Estes bloqueiam a Entrega 1 (login, triagem, fluxos, documentos e painéis):
+As marcações [VAL] foram mantidas no texto para rastreabilidade. **A resolução de cada uma está em [08](08-resolucao-pendencias.md)** e prevalece sobre a proposta original:
 
-| # | Ponto | Onde |
-|---|---|---|
-| 1 | Aprovar a tabela de correspondência de status e esclarecer "Aguardando orçamento", "ata 59" e "Aguardando instrução" | 02, seção 6 |
-| 2 | Quem designa o técnico de triagem e a quem o nível 3 pode ser delegado | 03 V-09; 04 VAL-19, VAL-20 |
-| 3 | Ordem da fila **durante** a triagem (D14 usa dados que só existem após a aceitação) | 07 VAL-05 |
-| 4 | Quem vê cada nível de acesso e quem vê dados pessoais sem máscara | 04 VAL-03, VAL-04 |
-| 5 | Demandante vê toda a unidade ou só o que abriu | 04 VAL-16 |
-| 6 | Quem aprova a dispensa de fase e como funciona a reabertura | 03 V-01, V-17; 04 VAL-29 |
-| 7 | Revisor diferente do autor e disciplinas com um só profissional | 03 V-08; 04 VAL-30 |
-| 8 | Prazo padrão de complementação e o que ocorre no vencimento | 03 V-11 |
-| 9 | Contagem em dias úteis ou corridos dos prazos do workshop | 03 V-45 |
-| 10 | Fonte tipográfica e aprovação preliminar da paleta | 06; 07 VAL-01 |
+| Categoria em 08 | Quantidade (itens únicos) | Significado |
+|---|---:|---|
+| A | 99 | Adotado como regra |
+| P | 16 | Adotado como parâmetro editável (D12) |
+| M | 7 | Só se aplica à migração real |
+| E | 9 | Depende de área externa; comportamento provisório definido |
 
-Os demais pontos podem ser decididos durante a Entrega 1 ou antes das Entregas 2 e 3, conforme o módulo.
+Nenhum item bloqueia o protótipo nem o desenvolvimento com dados fictícios. Os itens E e as pendências do PRD 19.2 bloqueiam apenas a entrada em produção.
 
 ## Dados reais
 

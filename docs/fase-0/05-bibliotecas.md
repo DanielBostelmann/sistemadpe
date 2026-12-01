@@ -32,7 +32,8 @@ A base já está decidida em D40: Next.js (App Router) com TypeScript estrito, N
 
 - A chave AES-GCM é criada no aparelho como `CryptoKey` **não exportável** e guardada no IndexedDB.
 - A chave é **envolvida** por um segredo fornecido pelo servidor no login, válido por 7 dias (D20).
-- Bloqueio do usuário, logout remoto ou aparelho perdido: o servidor deixa de renovar o segredo e, na próxima comunicação, o aplicativo apaga a chave. Sem a chave, os dados locais ficam ilegíveis (RF-074C).
+- **Bloqueio do usuário ou logout remoto:** na próxima comunicação, o aplicativo primeiro envia os registros pendentes criados antes da revogação e só depois apaga a chave (08, resolução de 04 VAL-48).
+- **Aparelho perdido ou roubado:** o servidor deixa de renovar o segredo e, na próxima comunicação, o aplicativo apaga a chave **sem enviar** os pendentes. Sem a chave, os dados locais ficam ilegíveis e o que não foi sincronizado se perde (D20, RF-074C).
 - Limitação registrada: um aparelho que nunca mais se conecta mantém os dados legíveis até o fim da validade de 7 dias, quando o aplicativo exige nova autenticação.
 
 ### 2.2 Azimute e localização

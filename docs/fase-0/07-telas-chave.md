@@ -929,9 +929,9 @@ No celular, a lista ocupa a tela e o painel abre em página própria com botão 
 **Ordem da fila [D14][RF-021D]**
 
 - Em processos aceitos (aba "Revisões de prioridade" e listas de processos), a ordem é exatamente a de D14: prioridade homologada, prazo externo mais próximo (sem prazo fica depois dos que têm prazo, na mesma prioridade) e data de aceitação do mais antigo ao mais recente. Empate total é resolvido pelo número DPE [PRD M03].
-- Nas abas de nível 1, 2 e 3, a solicitação ainda não tem prioridade homologada nem data de aceitação. Proposta para validação [VAL-05]: usar a crítica provisória e a prioridade proposta quando existirem (níveis 2 e 3), depois o prazo externo informado, depois a data de envio do protocolo, com empate pelo protocolo. No nível 1, sem prioridade proposta, valem prazo externo e data de envio.
+- Nas abas de nível 1, 2 e 3, a solicitação ainda não tem prioridade homologada nem data de aceitação. Ordem adotada (VAL-05 resolvido em 08): crítica provisória, quando houver → prioridade proposta, ou a urgência informada pelo demandante enquanto não houver proposta → prazo externo mais próximo → data de envio do protocolo, mais antigo primeiro → empate pelo número do protocolo.
 - A linha "Ordenado por" abre um `Popover` com a regra em linguagem simples e a frase "Esta ordem serve para exibição. A Chefia pode distribuir o trabalho de outra forma" [D14].
-- A urgência informada pelo demandante aparece como texto ("Urgência informada: alta"), não como badge de prioridade, e não entra na ordem [D05].
+- A urgência informada pelo demandante aparece como texto ("Urgência informada: alta"), não como badge de prioridade. Ela só ordena a fila enquanto não existe prioridade proposta e nunca é gravada como prioridade [D05].
 
 **Blocos e componentes**
 
@@ -1375,7 +1375,7 @@ Proposta: mostrar só as abas que se aplicam ao fluxo e à etapa, e mover as exc
 | Local da foto (obrigatório)          |
 | (o) Endereço da vistoria:            |
 |     Rua Exemplo, 200 · Mun. Fic. B   |
-| ( ) Marcar no mapa (com internet)    |
+| ( ) Informar outro endereço          |
 |                                      |
 | A foto será marcada como exceção no  |
 | relatório, com este motivo.          |
@@ -1383,7 +1383,7 @@ Proposta: mostrar só as abas que se aplicam ao fluxo e à etapa, e mover as exc
 +--------------------------------------+
 ```
 
-- Aparece automaticamente quando o GPS está indisponível ou acima do limite. Sem conexão, "Marcar no mapa" fica desabilitado com o texto "Precisa de internet" [D21][VAL-13].
+- Aparece automaticamente quando o GPS está indisponível ou acima do limite. A confirmação do local é feita pelo endereço da vistoria ou por outro endereço digitado; a marcação no mapa fica para a Fase 2, junto com o mapa [D21][05-bibliotecas, seção 3].
 - Sem azimute: só o motivo é pedido, e a foto é aceita.
 - A precisão medida é gravada com a foto em qualquer caso.
 - Com internet, endereço e cidade vêm da coordenada; offline, usa o endereço cadastrado da obra até sincronizar [RF-071].

@@ -78,6 +78,8 @@ A conversão desses valores está em [`02-correspondencia-status.md`](02-corresp
 
 ## 5. Problemas de qualidade encontrados
 
+> **Decisão D48 (01/12/2026):** os problemas abaixo e os campos faltantes serão corrigidos e preenchidos pela DPE no futuro, antes da migração real. Eles **não bloqueiam** o protótipo nem o desenvolvimento. A lista fica como referência para a conferência da planilha e para o importador.
+
 | # | Problema | Onde | Tratamento proposto na migração |
 |---|---|---|---|
 | Q1 | Seção usada como status, e status da linha às vezes diverge da seção | Aba principal, Obras no QCG | Status da linha prevalece; seção usada para desempate; divergência vai para revisão |

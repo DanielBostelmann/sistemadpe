@@ -1336,7 +1336,17 @@ Interface moderna, sofisticada e profissional, com padrão visual de sistemas co
 | Branco e prata | Superfícies, cartões, fundos, divisões |
 | Preto e grafite | Contraste, profundidade, tipografia, hierarquia |
 
-Equilíbrio cromático, sem excesso de cores simultâneas. A identidade está presente em toda a aplicação sem prejudicar legibilidade. Os valores exatos (hex) são definidos em **tokens do design system**, num único ponto de configuração. [VAL] Uso do brasão oficial depende de autorização do setor competente da PMRO; até lá, usa-se a marca textual "DPE · PMRO".
+Equilíbrio cromático, sem excesso de cores simultâneas. A identidade está presente em toda a aplicação sem prejudicar legibilidade. Os valores exatos (hex) são definidos em **tokens do design system**, num único ponto de configuração, documentados em `docs/fase-0/06-design-tokens.md` com o contraste de cada par verificado. [VAL] Uso do brasão oficial depende de autorização do setor competente da PMRO; até lá, usa-se a marca textual "DPE · PMRO".
+
+**Ajustes de cor decorrentes da verificação de contraste (Fase 0):**
+
+| Ajuste | Motivo |
+|---|---|
+| Bordas de campos e controles usam **grafite-600** (#4A5260); o prata-300 fica só para divisórias decorativas | Prata-300 sobre branco tem contraste 1,62:1, abaixo dos 3:1 exigidos para bordas de controle |
+| Texto dourado sobre fundo claro usa **ouro-700** (#8A6508); o ouro-500 (#D4A421) fica para realces sobre azul-marinho ou como fundo com texto escuro | Ouro-500 sobre branco tem 2,30:1 |
+| Azul-celeste (#4FA8E0) e ouro-500 só aparecem como cor de série de gráfico sobre fundo azul-marinho | Sobre branco, ficam abaixo de 3:1 |
+| Sobre fundo claro, as séries de gráfico usam marinho-700, royal-600, verde-700, ouro-700, vermelho-700 e grafite-600 | Todas acima de 4,5:1 sobre branco |
+| Efeito de vidro só sobre o gradiente marinho-900 → marinho-800 | Sobre marinho-700, o ouro-500 cai para 3,9:1 |
 
 ### 11.1A Composição visual
 
@@ -1382,7 +1392,7 @@ Para que a sofisticação visual conviva com acessibilidade (10.8) e desempenho 
 
 | Tema | Regra |
 |---|---|
-| Contraste | WCAG 2.2 AA para texto e controles. Amarelo-ouro e azul-celeste não são usados como cor de texto sobre fundo branco; funcionam sobre azul-marinho ou como fundo de destaque com texto escuro |
+| Contraste | WCAG 2.2 AA para texto e controles. Amarelo-ouro e azul-celeste não são usados como cor de texto, ícone ou série de gráfico sobre fundo branco; funcionam sobre azul-marinho ou como fundo de destaque com texto escuro. Bordas de controle em grafite-600 (11.1) |
 | Status | Cor nunca é o único indicador; sempre acompanha texto ou ícone |
 | Animações | Até ~300 ms em interações; desligadas quando o aparelho está em "reduzir movimento" |
 | Glassmorphism | Somente em elementos de destaque; nunca atrás de textos longos ou tabelas |
