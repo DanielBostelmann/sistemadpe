@@ -81,10 +81,18 @@ interface ContextoArmazem {
   preferencias: Preferencias
   hoje: string
   atualizar: (fn: (d: Dados) => Dados) => void
-  registrarAuditoria: (acao: string, objeto: string, detalhe: string, resultado?: "permitido" | "negado") => void
+  registrarAuditoria: (
+    acao: string,
+    objeto: string,
+    detalhe: string,
+    resultado?: "permitido" | "negado",
+    usuarioId?: string,
+  ) => void
   registrarEvento: (processoId: string, evento: Omit<Evento, "id" | "data" | "autorId"> & { data?: string }) => void
   trocarPerfil: (perfil: Perfil, usuarioId?: string) => void
-  entrar: (perfil: Perfil) => void
+  entrar: (perfil: Perfil, usuarioId?: string) => void
+  /** Verdadeiro depois de ler o armazenamento local. */
+  carregado: boolean
   sair: () => void
   definirPreferencias: (p: Partial<Preferencias>) => void
   restaurar: () => void
@@ -171,11 +179,11 @@ export function ProvedorArmazem({ children }: { children: ReactNode }) {
   const atualizar = useCallback((fn: (d: Dados) => Dados) => setDados((d) => fn(d)), [])
 
   const registrarAuditoria = useCallback<ContextoArmazem["registrarAuditoria"]>(
-    (acao, objeto, detalhe, resultado = "permitido") => {
+    (acao, objeto, detalhe, resultado = "permitido", usuarioId) => {
       setDados((d) => ({
         ...d,
         auditoria: [
-          { id: novoId("a"), data: agoraIso(), usuarioId: sessao.usuarioId, acao, objeto, detalhe, resultado },
+          { id: novoId("a"), data: agoraIso(), usuarioId: usuarioId ?? sessao.usuarioId, acao, objeto, detalhe, resultado },
           ...d.auditoria,
         ],
       }))
@@ -208,8 +216,8 @@ export function ProvedorArmazem({ children }: { children: ReactNode }) {
     setSessao({ perfil, usuarioId: usuarioId ?? USUARIO_PADRAO_POR_PERFIL[perfil], autenticado: true })
   }, [])
 
-  const entrar = useCallback((perfil: Perfil) => {
-    setSessao({ perfil, usuarioId: USUARIO_PADRAO_POR_PERFIL[perfil], autenticado: true })
+  const entrar = useCallback((perfil: Perfil, usuarioId?: string) => {
+    setSessao({ perfil, usuarioId: usuarioId ?? USUARIO_PADRAO_POR_PERFIL[perfil], autenticado: true })
   }, [])
 
   const sair = useCallback(() => setSessao((s) => ({ ...s, autenticado: false })), [])
@@ -240,8 +248,9 @@ export function ProvedorArmazem({ children }: { children: ReactNode }) {
       sair,
       definirPreferencias,
       restaurar,
+      carregado,
     }),
-    [dados, sessao, usuario, preferencias, atualizar, registrarAuditoria, registrarEvento, trocarPerfil, entrar, sair, definirPreferencias, restaurar],
+    [carregado, dados, sessao, usuario, preferencias, atualizar, registrarAuditoria, registrarEvento, trocarPerfil, entrar, sair, definirPreferencias, restaurar],
   )
 
   return <Ctx.Provider value={valor}>{children}</Ctx.Provider>

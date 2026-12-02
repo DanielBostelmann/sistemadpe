@@ -125,7 +125,8 @@ function BuscaGlobal() {
 }
 
 function CentralNotificacoes() {
-  const { dados, usuario, atualizar } = useArmazem()
+  const { dados, usuario, atualizar, sessao } = useArmazem()
+  const base = sessao.perfil === "DEM" ? "/solicitacoes" : "/processos"
   const minhas = useMemo(
     () => dados.notificacoes.filter((n) => n.usuarioId === usuario.id).sort((a, b) => (a.data < b.data ? 1 : -1)),
     [dados.notificacoes, usuario.id],
@@ -171,7 +172,7 @@ function CentralNotificacoes() {
           {minhas.map((n) => (
             <li key={n.id}>
               <Link
-                href={n.processoId ? `/processos/${n.processoId}` : "/notificacoes"}
+                href={n.processoId ? `${base}/${n.processoId}` : "/notificacoes"}
                 onClick={() =>
                   atualizar((d) => ({
                     ...d,

@@ -5,6 +5,7 @@
  */
 import { FLUXOS } from "./fluxos"
 import { HOJE, somarDiasUteis } from "../dominio/regras"
+import { DISCIPLINAS } from "../dominio/tipos"
 import type {
   Backup,
   CodigoFluxo,
@@ -279,7 +280,7 @@ function construirProcesso(s: Spec, i: number): Processo {
   const aceito = !["enviado", "em_triagem", "devolvido", "rascunho"].includes(s.estado)
   const aceitacao = aceito ? somarDiasUteis(s.abertura, 3) : undefined
   const numero = aceitacao ? numeroDpe(aceitacao) : undefined
-  const protocolo = `SOL-${s.abertura.slice(0, 4)}-${String(1200 + i * 7).padStart(5, "0")}`
+  const protocolo = `PROT-${s.abertura.slice(0, 4)}-${String(1200 + i * 7).padStart(6, "0")}`
   const disciplinas = DISCIPLINAS_POR_FLUXO[s.fluxo]
   const equipe: Processo["equipe"] = aceito
     ? [
@@ -297,7 +298,7 @@ function construirProcesso(s: Spec, i: number): Processo {
         titulo:
           k === 0
             ? `Conduzir a fase ${FLUXOS[s.fluxo].fases.find((f) => f.codigo === s.fase)?.nome.toLowerCase()}`
-            : `Entregar ${m.disciplina ? m.disciplina : "insumos"} da fase atual`,
+            : `Entregar ${m.disciplina ? `o projeto ${DISCIPLINAS[m.disciplina].toLowerCase()}` : "os insumos"} da fase atual`,
         responsavelId: m.usuarioId,
         disciplina: m.disciplina as Disciplina | undefined,
         prazo: somarDiasUteis(s.ultima, 4 + k * 5 - (i % 4) * 3),
@@ -475,7 +476,7 @@ export const VISTORIAS: Vistoria[] = [
 
 // ---------------------------------------------------------------- Notificações
 export const NOTIFICACOES: Notificacao[] = [
-  { id: "n1", usuarioId: "u-che", data: "2026-11-30T17:10:00", tipo: "Prioridade crítica provisória aguardando ratificação", processoNumero: "SOL-2026-01428", processoId: "p34", urgente: true, lida: false, canais: ["painel", "push", "email"] },
+  { id: "n1", usuarioId: "u-che", data: "2026-11-30T17:10:00", tipo: "Prioridade crítica provisória aguardando ratificação", processoNumero: "—", processoId: "p34", urgente: true, lida: false, canais: ["painel", "push", "email"] },
   { id: "n2", usuarioId: "u-che", data: "2026-11-30T08:00:00", tipo: "Processo parado além do limite (escalonado)", processoNumero: "DPE-2026-06-0002", processoId: "p04", urgente: false, lida: false, canais: ["painel", "email"] },
   { id: "n3", usuarioId: "u-che", data: "2026-11-29T09:30:00", tipo: "Medição atestada aguardando aprovação da Chefia", processoNumero: "DPE-2026-04-0002", processoId: "p25", urgente: false, lida: false, canais: ["painel"] },
   { id: "n4", usuarioId: "u-che", data: "2026-11-28T14:00:00", tipo: "Prazo judicial próximo do vencimento", processoNumero: "DPE-2026-07-0002", processoId: "p03", urgente: true, lida: true, canais: ["painel", "push", "email", "telegram"] },
@@ -484,10 +485,10 @@ export const NOTIFICACOES: Notificacao[] = [
   { id: "n7", usuarioId: "u-civ2", data: "2026-12-01T07:00:00", tipo: "Vistoria agendada para amanhã", processoNumero: "DPE-2026-06-0003", processoId: "p26", urgente: false, lida: false, canais: ["painel", "push"] },
   { id: "n8", usuarioId: "u-civ2", data: "2026-11-28T18:00:00", tipo: "Não conformidade vencida sem correção", processoNumero: "DPE-2026-06-0003", processoId: "p26", urgente: true, lida: false, canais: ["painel", "push", "telegram"] },
   { id: "n9", usuarioId: "u-gct1", data: "2026-11-30T11:00:00", tipo: "Medição atestada aguardando sua aprovação", processoNumero: "DPE-2026-03-0001", processoId: "p24", urgente: false, lida: false, canais: ["painel", "email"] },
-  { id: "n10", usuarioId: "u-cpo", data: "2026-11-30T17:11:00", tipo: "Ratificar prioridade crítica provisória", processoNumero: "SOL-2026-01428", processoId: "p34", urgente: true, lida: false, canais: ["painel", "email"] },
-  { id: "n11", usuarioId: "u-dem1", data: "2026-11-20T16:00:00", tipo: "Solicitação devolvida para complementação", processoNumero: "SOL-2026-01456", processoId: "p37", urgente: false, lida: false, canais: ["painel", "email"] },
+  { id: "n10", usuarioId: "u-cpo", data: "2026-11-30T17:11:00", tipo: "Ratificar prioridade crítica provisória", processoNumero: "—", processoId: "p34", urgente: true, lida: false, canais: ["painel", "email"] },
+  { id: "n11", usuarioId: "u-dem1", data: "2026-11-20T16:00:00", tipo: "Solicitação devolvida para complementação", processoNumero: "—", processoId: "p37", urgente: false, lida: false, canais: ["painel", "email"] },
   { id: "n12", usuarioId: "u-ctd", data: "2026-11-27T15:00:00", tipo: "Nova não conformidade registrada", processoNumero: "DPE-2026-06-0003", processoId: "p26", urgente: true, lida: false, canais: ["painel", "email"] },
-  { id: "n13", usuarioId: "u-aux1", data: "2026-11-30T09:00:00", tipo: "Nova solicitação para triagem", processoNumero: "SOL-2026-01477", processoId: "p38", urgente: false, lida: false, canais: ["painel"] },
+  { id: "n13", usuarioId: "u-aux1", data: "2026-11-30T09:00:00", tipo: "Nova solicitação para triagem", processoNumero: "—", processoId: "p38", urgente: false, lida: false, canais: ["painel"] },
 ]
 
 // ---------------------------------------------------------------- Lições aprendidas
@@ -525,13 +526,13 @@ export const PARAMETROS: Parametro[] = [
 // ---------------------------------------------------------------- Auditoria e backups
 export const AUDITORIA: RegistroAuditoria[] = [
   { id: "a1", data: "2026-12-01T08:02:11", usuarioId: "u-che", acao: "login", objeto: "Sessão", detalhe: "Login com segundo fator", resultado: "permitido" },
-  { id: "a2", data: "2026-11-30T17:10:02", usuarioId: "u-che", acao: "prioridade.provisoria", objeto: "SOL-2026-01428", detalhe: "Média → Crítica (provisória) · risco de queda de marquise", resultado: "permitido" },
+  { id: "a2", data: "2026-11-30T17:10:02", usuarioId: "u-che", acao: "prioridade.provisoria", objeto: "—", detalhe: "Média → Crítica (provisória) · risco de queda de marquise", resultado: "permitido" },
   { id: "a3", data: "2026-11-30T15:44:51", usuarioId: "u-ctd", acao: "documento.download", objeto: "PLAN-ORC_DPE-2026-07-0002", detalhe: "Download de documento restrito sem liberação", resultado: "negado" },
   { id: "a4", data: "2026-11-30T11:03:27", usuarioId: "u-gct1", acao: "medicao.visualizar", objeto: "CT-045/2026 · medição 7", detalhe: "—", resultado: "permitido" },
   { id: "a5", data: "2026-11-29T16:20:09", usuarioId: "u-che", acao: "ranking.consultar", objeto: "Ranking · Arquitetura · nov/2026", detalhe: "Consulta ao ranking (D36)", resultado: "permitido" },
   { id: "a6", data: "2026-11-29T10:12:44", usuarioId: "u-adm", acao: "parametro.preparar", objeto: "inat.media", detalhe: "10 / 15 → 8 / 12 (aguardando aprovação da Chefia)", resultado: "permitido" },
   { id: "a7", data: "2026-11-28T09:51:30", usuarioId: "u-arq3", acao: "processo.transicao", objeto: "DPE-2026-03-0004", detalhe: "Tentativa de aprovação final sem alçada (D09)", resultado: "negado" },
-  { id: "a8", data: "2026-11-28T08:14:02", usuarioId: "u-aux1", acao: "solicitacao.devolver", objeto: "SOL-2026-01456", detalhe: "Faltam fotos e croqui da sala", resultado: "permitido" },
+  { id: "a8", data: "2026-11-28T08:14:02", usuarioId: "u-aux1", acao: "solicitacao.devolver", objeto: "—", detalhe: "Faltam fotos e croqui da sala", resultado: "permitido" },
   { id: "a9", data: "2026-11-27T14:30:00", usuarioId: "u-civ2", acao: "nc.abrir", objeto: "DPE-2026-06-0003", detalhe: "Desalinhamento do gradil no trecho norte", resultado: "permitido" },
   { id: "a10", data: "2026-11-26T19:05:41", usuarioId: "u-oex", acao: "processo.visualizar", objeto: "DPE-2026-08-0001", detalhe: "Processo fora do escopo compartilhado (resposta 404)", resultado: "negado" },
 ]

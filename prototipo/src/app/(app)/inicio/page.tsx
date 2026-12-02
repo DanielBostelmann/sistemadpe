@@ -1,7 +1,8 @@
-"use client"
+import type { Metadata } from "next"
+import { Inicio } from "@/components/gestao/inicio"
 
-import { CabecalhoPagina } from "@/components/dpe/comuns"
+export const metadata: Metadata = { title: "Início" }
 
-export default function Inicio() {
-  return <CabecalhoPagina faixa titulo="Início" descricao="Painel em construção." />
+export default function PaginaInicio() {
+  return <Inicio />
 }
